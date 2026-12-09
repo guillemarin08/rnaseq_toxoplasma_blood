@@ -7,7 +7,7 @@
 #SBATCH --mem=4000
 #SBATCH --cpus-per-task=4
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=guillermo.maringarcia@students.unibe.ch
+#SBATCH --mail-user=YOUR_EMAIL
 
 
 # DIRECTORIES (HOST)
