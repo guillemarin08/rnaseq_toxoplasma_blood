@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=guillermo.maringarcia@students.unibe.ch
+#SBATCH --mail-user=YOUR_EMAIL
 
 
 # Paths

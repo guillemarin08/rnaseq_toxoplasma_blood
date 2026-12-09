@@ -1,7 +1,6 @@
 # RNA-seq Analysis — *Toxoplasma gondii* Infection in Mouse Blood
 
 **Author:** Guillermo Marín García  
-**Email:** guillermo.maringarcia@students.unibe.ch  
 **Course:** RNA-seq Analysis, University of Bern  
 **Dataset:** GEO GSE119855 (Singhania et al., 2019)
 
@@ -57,6 +56,7 @@ All steps are implemented through Bash scripts and an R script for downstream an
 
 ## Repository Structure
 
+```text
 .
 ├── scripts/ # All analysis scripts (Bash + R)
 │ ├── 01_fastqc_raw.sh
@@ -71,33 +71,44 @@ All steps are implemented through Bash scripts and an R script for downstream an
 │ └── 10_DESeq2_analysis.R
 ├── README.md # Project documentation
 └── .gitignore # Excludes large/unnecessary files
+```
 
 ---
 
 ## How to Run the Workflow
 
-Each step can be submitted to the HPC cluster via Slurm:
+The Bash scripts are SLURM jobs written for the IBU cluster of the University of Bern (Apptainer containers). Paths such as `WORKDIR=/data/users/...` and the `--mail-user` address must be adapted before running them elsewhere. Array jobs detect the samples automatically.
 
+Each step is submitted to the cluster in order:
+
+```bash
 sbatch scripts/01_fastqc_raw.sh
 sbatch scripts/02_fastp.sh
+sbatch scripts/03_fastqc_fastp.sh
+sbatch scripts/04_multiqc_fastp.sh
+sbatch scripts/05_multiqc_raw_vs_fastp.sh
 sbatch scripts/06_hisat2_index.sh
 sbatch scripts/07_hisat2_mapping.sh
 sbatch scripts/08_featurecounts.sh
+sbatch scripts/09_final_multiqc.sh
+```
 
+### Differential expression and GO enrichment (R)
 
-## DESeq2 and enrichment analysis are run in R:
+The R script fits a DESeq2 model with genotype, infection and their interaction (`~ genotype * infection`), then runs GO enrichment with clusterProfiler. It takes the folder with the featureCounts matrix (`counts_deseq*`) and the metadata table (`sample_metadata*`) as argument, and writes PCA, volcano, gene count and GO plots plus CSV tables to the same folder:
 
-Rscript scripts/10_DESeq2_analysis.R
-
-
+```bash
+Rscript scripts/10_DESeq2_analysis.R path/to/results_dir
+```
 
 ## Software Versions
-FastQC v0.12.1
-fastp v0.24.1
-MultiQC v1.19
-HISAT2 v2.2.1
-Samtools v1.20
-Subread/featureCounts v2.0.6
-R v4.3.2
-DESeq2 v1.42.1
-clusterProfiler v4.10.1
+
+- FastQC v0.12.1
+- fastp v0.24.1
+- MultiQC v1.19
+- HISAT2 v2.2.1
+- Samtools v1.20
+- Subread/featureCounts v2.0.6
+- R v4.3.2
+- DESeq2 v1.42.1
+- clusterProfiler v4.10.1

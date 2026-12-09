@@ -7,7 +7,7 @@
 #SBATCH --output=/data/users/gmaringarcia/rnaseq_toxoplasma_blood/logs/mapping_%A_%a.out
 #SBATCH --error=/data/users/gmaringarcia/rnaseq_toxoplasma_blood/logs/mapping_%A_%a.err
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=guillermo.maringarcia@students.unibe.ch
+#SBATCH --mail-user=YOUR_EMAIL
 
 
 # Paths
