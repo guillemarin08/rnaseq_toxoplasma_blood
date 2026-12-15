@@ -31,7 +31,10 @@ library(org.Mm.eg.db) # Mouse annotation database
 # ------------------------------------------------------------------------------
 # 1. Define Directories and Files
 # ------------------------------------------------------------------------------
-base_dir <- "C:/Users/Win10/Desktop/Bioinformatica máster/RNA seq/mis resultados"
+# Folder with the featureCounts matrix and the metadata file; outputs are
+# written there too. Usage: Rscript 10_DESeq2_analysis.R [results_dir]
+args <- commandArgs(trailingOnly = TRUE)
+base_dir <- if (length(args) >= 1) args[1] else "."
 
 # Locate input files automatically based on patterns
 count_file <- list.files(base_dir, pattern = "^counts_deseq", full.names = TRUE)

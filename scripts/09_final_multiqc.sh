@@ -7,7 +7,7 @@
 #SBATCH --output=/data/users/gmaringarcia/rnaseq_toxoplasma_blood/multiqc/final_multiqc.out
 #SBATCH --error=/data/users/gmaringarcia/rnaseq_toxoplasma_blood/multiqc/final_multiqc.err
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=guillermo.maringarcia@students.unibe.ch
+#SBATCH --mail-user=YOUR_EMAIL
 
 
 # Paths

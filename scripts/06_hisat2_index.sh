@@ -7,7 +7,7 @@
 #SBATCH --output=/data/users/gmaringarcia/rnaseq_toxoplasma_blood/genome/hisat2_index/index_%j.out
 #SBATCH --error=/data/users/gmaringarcia/rnaseq_toxoplasma_blood/genome/hisat2_index/index_%j.err
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=guillermo.maringarcia@students.unibe.ch
+#SBATCH --mail-user=YOUR_EMAIL
 
 
 # Paths
