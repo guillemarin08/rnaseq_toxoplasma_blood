@@ -18,6 +18,24 @@ The analysis follows a standard bulk RNA-seq workflow from raw FASTQ files to di
 
 ---
 
+## Key Results
+
+- **Data quality:** 36.5–67.2 M read pairs per sample after trimming, 89.9–97.8% alignment to GRCm39 (HISAT2) and 51.7–66.6% of reads assigned to genes (featureCounts).
+- **Sample structure:** infection is the main source of variation (PC1, 72%) and genotype the second (PC2, 20%); replicates cluster tightly with no outliers.
+- **Differential expression:** the genotype × infection model found **5,094 genes** (padj < 0.05) whose response to infection differs between DKO and WT mice: 2,988 with a stronger and 2,106 with a weaker response in DKO.
+- **Biology:** genes with a weaker response in DKO are enriched in interferon-mediated and innate immune processes (response to IFN-β, response to type II interferon, defense response to virus); genes with a stronger response are enriched in myeloid cell differentiation, cell migration and blood coagulation.
+- **Example genes:** *Tlr11* (sensing of *T. gondii* profilin, log2FC −7.40), *Cxcl10* (IFN-γ–inducible chemokine, −6.33) and *Tnfsf9* (4-1BBL, T-cell co-stimulation, −2.34) are strongly induced by infection in WT mice but not in DKO mice.
+
+| PCA | GO enrichment |
+|---|---|
+| ![PCA](figures/pca.png) | ![GO enrichment](figures/go_enrichment.png) |
+
+![Volcano plot and expression of selected genes](figures/volcano_and_genes.png)
+
+*Volcano plot of the interaction contrast and normalized counts of Tnfsf9, Cxcl10 and Tlr11 in the four groups.*
+
+---
+
 ## Sample Information
 
 | Sample ID     | Genotype | Condition |
